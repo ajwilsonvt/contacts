@@ -1,4 +1,12 @@
-# ignore
-.gradle
+# Environment and secrets
+.env
+
+# Build output
+.gradle/
 build/
-.idea
+out/
+
+# IDE and OS
+.idea/
+*.iml
+.DS_Store

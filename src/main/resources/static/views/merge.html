@@ -1,0 +1,38 @@
+<div class="page-header">
+    <h1>Merge contacts <small>choose the value to keep for each field</small></h1>
+</div>
+
+<p ng-if="vm.state === 'loading'" class="text-muted">Loading&hellip;</p>
+<div ng-if="vm.error" class="alert alert-danger" role="alert">{{vm.error}}</div>
+
+<form ng-if="vm.state === 'ready'" ng-submit="vm.confirm()">
+    <table class="table merge-table">
+        <thead>
+            <tr><th scope="col">Field</th><th scope="col">{{vm.keep.name}} (kept)</th><th scope="col">{{vm.remove.name}} (removed)</th></tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="field in vm.fields" ng-class="{warning: vm.differs(field)}">
+                <th scope="row">{{field.label}}</th>
+                <td>
+                    <label class="radio-inline">
+                        <input type="radio" name="{{field.key}}" value="keep" ng-model="vm.choice[field.key]">
+                        {{vm.keep[field.key] || '(empty)'}}
+                    </label>
+                </td>
+                <td>
+                    <label class="radio-inline">
+                        <input type="radio" name="{{field.key}}" value="remove" ng-model="vm.choice[field.key]">
+                        {{vm.remove[field.key] || '(empty)'}}
+                    </label>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row">Tags</th>
+                <td colspan="2"><span class="label label-info tag" ng-repeat="tag in vm.tags">{{tag}}</span> <span class="text-muted small">combined from both</span></td>
+            </tr>
+        </tbody>
+    </table>
+    <p class="text-muted">{{vm.remove.name}} will be deleted and {{vm.keep.name}} updated with the values selected above.</p>
+    <button type="submit" class="btn btn-primary" ng-disabled="vm.saving">Merge contacts</button>
+    <a href="#/duplicates" class="btn btn-link">Cancel</a>
+</form>

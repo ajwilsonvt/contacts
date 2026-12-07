@@ -1,12 +1,9 @@
-group 'com.mycompany'
-version '1.0'
-
 buildscript {
     repositories {
         mavenCentral()
     }
     dependencies {
-        classpath("org.springframework.boot:spring-boot-gradle-plugin:1.4.2.RELEASE")
+        classpath('org.springframework.boot:spring-boot-gradle-plugin:1.4.2.RELEASE')
     }
 }
 
@@ -14,26 +11,29 @@ apply plugin: 'java'
 apply plugin: 'idea'
 apply plugin: 'org.springframework.boot'
 
-jar {
-    baseName = 'contact-list'
-    version =  '0.1.0'
-}
+group = 'contacts'
+version = '1.0.0'
 
-repositories {
-    mavenCentral()
+jar {
+    baseName = 'contact-organizer'
+    version = '1.0.0'
 }
 
 sourceCompatibility = 1.8
 targetCompatibility = 1.8
 
-dependencies {
-    compile("org.springframework.boot:spring-boot-starter-web")
-    compile("org.springframework.security:spring-security-web:4.1.1.RELEASE")
-    compile("org.apache.commons:commons-lang3:3.5")
-    
-    runtime("org.postgresql:postgresql:9.4.1207")
-    compile("org.springframework.boot:spring-boot-starter-jdbc")
+repositories {
+    mavenCentral()
+}
 
-    testCompile("junit:junit")
-    compile("org.springframework.boot:spring-boot-devtools") //remove from final build
+dependencies {
+    compile('org.springframework.boot:spring-boot-starter-web')
+    compile('org.springframework.boot:spring-boot-starter-jdbc')
+    compile('org.flywaydb:flyway-core')
+    compile('com.fasterxml.jackson.datatype:jackson-datatype-jsr310')
+
+    runtime('com.h2database:h2')
+    runtime('org.postgresql:postgresql:9.4.1212')
+
+    testCompile('org.springframework.boot:spring-boot-starter-test')
 }
