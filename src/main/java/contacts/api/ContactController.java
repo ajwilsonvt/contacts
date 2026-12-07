@@ -4,7 +4,7 @@ import contacts.domain.Contact;
 import contacts.service.ContactService;
 import java.net.URI;
 import java.util.List;
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;

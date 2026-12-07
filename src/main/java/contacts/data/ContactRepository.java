@@ -46,7 +46,7 @@ public class ContactRepository {
     }
 
     public Contact findById(long id) {
-        List<Contact> found = jdbc.query("SELECT " + COLUMNS + " FROM contact WHERE id = ?", this::row, id);
+        List<TagLess> found = jdbc.query("SELECT " + COLUMNS + " FROM contact WHERE id = ?", this::row, id);
         return found.isEmpty() ? null : withTags(found).get(0);
     }
 

@@ -6,17 +6,14 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
-import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
-@RunWith(SpringRunner.class)
 @SpringBootTest
 @AutoConfigureMockMvc
 @Transactional
@@ -52,7 +49,7 @@ public class DuplicateApiTest {
     public void mergeKeepsChosenValuesAndRemovesTheOther() throws Exception {
         mvc.perform(post("/api/duplicates/merge").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"keepId\":3,\"removeId\":4,\"contact\":{\"name\":\"José García\","
-                                + "\"organization\":\"Harbor Clinic\",\"email\":\"jose.garcia@example.test\","
+                                + "\"organization\":\"Harbor Clinic\",\"email\":\"jose.garcia@harborclinic.example\","
                                 + "\"notes\":\"Dentist referral.\",\"tags\":[\"health\"]}}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(3))

@@ -1,7 +1,7 @@
 package contacts.domain;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -9,7 +9,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class DuplicateDetectorTest {
 
@@ -79,8 +79,8 @@ public class DuplicateDetectorTest {
         assertTrue(DuplicateDetector.score(reasons) < 1.0);
     }
 
-    @Test(expected = InvalidFieldException.class)
+    @Test
     public void aContactCannotPairWithItself() {
-        ContactPair.of(7, 7);
+        org.junit.jupiter.api.Assertions.assertThrows(InvalidFieldException.class, () -> ContactPair.of(7, 7));
     }
 }

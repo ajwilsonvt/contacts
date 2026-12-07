@@ -1,6 +1,6 @@
 package contacts.api;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 
 /** Mark two contacts as different people. */
 public class DismissRequest {

@@ -1,7 +1,7 @@
 package contacts.api;
 
-import javax.validation.Valid;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 
 /** Keep one contact with the field values the user picked, and delete the other. */
 public class MergeRequest {

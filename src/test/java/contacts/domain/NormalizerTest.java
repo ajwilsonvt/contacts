@@ -1,8 +1,8 @@
 package contacts.domain;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class NormalizerTest {
 
@@ -17,7 +17,7 @@ public class NormalizerTest {
                 {"Zoë Ångström", "Zoe Angstrom"},
         };
         for (String[] pair : equivalent) {
-            assertEquals(pair[0] + " vs " + pair[1], NameNormalizer.key(pair[0]), NameNormalizer.key(pair[1]));
+            assertEquals(NameNormalizer.key(pair[0]), NameNormalizer.key(pair[1]), pair[0] + " vs " + pair[1]);
         }
     }
 
@@ -41,8 +41,8 @@ public class NormalizerTest {
                 Tags.normalize(java.util.Arrays.asList(" Work", "book club", "work", "", null)));
     }
 
-    @Test(expected = InvalidFieldException.class)
+    @Test
     public void tagsRejectPunctuation() {
-        Tags.normalize(java.util.Arrays.asList("<script>"));
+        org.junit.jupiter.api.Assertions.assertThrows(InvalidFieldException.class, () -> Tags.normalize(java.util.Arrays.asList("<script>")));
     }
 }

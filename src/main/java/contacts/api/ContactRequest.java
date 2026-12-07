@@ -3,10 +3,10 @@ package contacts.api;
 import contacts.domain.ContactDraft;
 import contacts.domain.Tags;
 import java.util.List;
-import javax.validation.constraints.Pattern;
-import javax.validation.constraints.Size;
-import org.hibernate.validator.constraints.Email;
-import org.hibernate.validator.constraints.NotBlank;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
 /** The JSON body for creating, updating, or merging a contact. */
 public class ContactRequest {
